@@ -1,7 +1,7 @@
 package jackdaw.applecrates.client.screen.widget;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.InputWithModifiers;
 import net.minecraft.network.chat.Component;
 
@@ -22,9 +22,10 @@ public class AddOwnerButton extends AbstractOwnerButton implements HoverTooltipB
     }
 
     @Override
-    public void renderToolTip(GuiGraphics g, int x, int y) {
+    public void renderToolTip(GuiGraphicsExtractor g, int x, int y) {
         g.setComponentTooltipForNextFrame(Minecraft.getInstance().font, List.of(getHovertext()), x, y);
     }
+
 
     @Override
     public void onPress(InputWithModifiers input) {

@@ -1,6 +1,5 @@
 package jackdaw.applecrates.client.screen;
 
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -13,8 +12,8 @@ public class CrateScreen<T extends AbstractContainerMenu> extends AbstractContai
     protected int guiStartX;
     protected int guiStartY;
 
-    public CrateScreen(T menu, Inventory inventory, Component comp) {
-        super(menu, inventory, comp);
+    public CrateScreen(T menu, Inventory inventory, Component comp, int width, int height) {
+        super(menu, inventory, comp, width, height);
     }
 
     @Override
@@ -22,11 +21,6 @@ public class CrateScreen<T extends AbstractContainerMenu> extends AbstractContai
         super.init();
         this.guiStartX = (this.width - this.imageWidth) / 2;
         this.guiStartY = (this.height - this.imageHeight) / 2;
-    }
-
-    @Override
-    protected void renderBg(GuiGraphics guiGraphics, float v, int i, int i1) {
-
     }
 
     public boolean isUnlimitedShop() {

@@ -2,12 +2,11 @@ package jackdaw.applecrates.client.screen.widget;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.StringUtil;
 
 public class AddOwnerEditBox extends EditBox {
     private static final Identifier BG = Identifier.withDefaultNamespace("textures/gui/advancements/window.png");
@@ -19,10 +18,9 @@ public class AddOwnerEditBox extends EditBox {
         this.setEditable(false);
         this.setCanLoseFocus(false);
         this.setValue("username");
-        this.setFilter(StringUtil::isValidPlayerName);
     }
 
-    public void renderBgCustom(GuiGraphics graphics) {
+    public void renderBgCustom(GuiGraphicsExtractor graphics) {
         if (!isVisible())
             return;
         graphics.nextStratum();
@@ -30,6 +28,6 @@ public class AddOwnerEditBox extends EditBox {
         graphics.blit(RenderPipelines.GUI_TEXTURED, BG, this.getX() + 65, this.getY() - 25, /*this.getBlitOffset(),*/ 172, 0, 80, 40, 256, 256);
         graphics.blit(RenderPipelines.GUI_TEXTURED, BG, this.getX() - 15, this.getY() + 15, /*this.getBlitOffset(),*/ 0, 122, 80, 40, 256, 256);
         graphics.blit(RenderPipelines.GUI_TEXTURED, BG, this.getX() + 65, this.getY() + 15, /*this.getBlitOffset(),*/ 172, 122, 80, 40, 256, 256);
-        graphics.drawString(Minecraft.getInstance().font, this.getMessage(), this.getX() - 8, this.getY() - 18, 4210752, false);
+        graphics.text(Minecraft.getInstance().font, this.getMessage(), this.getX() - 8, this.getY() - 18, 4210752, false);
     }
 }

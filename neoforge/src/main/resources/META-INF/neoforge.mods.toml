@@ -8,23 +8,24 @@ version = "${version}" #mandatory
 displayName = "${mod_name}" #mandatory
 #updateJSONURL="https://change.me.example.invalid/updates.json" #optional (see https://docs.neoforged.net/docs/misc/updatechecker/)
 #displayURL="https://change.me.to.your.mods.homepage.example.invalid/" #optional (displayed in the mod UI)
-logoFile="icon.png" #optional
-credits="${credits}" #optional
+iconFile = "icon.png" #optional
+bannerFile = "banner.png"
+credits = "${credits}" #optional
 authors = "${mod_author}" #optional
 description = '''${description}''' #mandatory (Supports multiline text)
 #[[mixins]]
 #config = "${mod_id}.mixins.json"
 #[[mixins]]
 #config = "${mod_id}.neoforge.mixins.json"
-[[dependencies.${mod_id}]] #optional
+[[dependencies.${ mod_id }]] #optional
 modId = "neoforge" #mandatory
-type="required" #mandatory (Can be one of "required", "optional", "incompatible" or "discouraged")
+type = "required" #mandatory (Can be one of "required", "optional", "incompatible" or "discouraged")
 versionRange = "[${neoforge_version},)" #mandatory
 ordering = "NONE" # The order that this dependency should load in relation to your mod, required to be either 'BEFORE' or 'AFTER' if the dependency is not mandatory
 side = "BOTH" # Side this dependency is applied on - 'BOTH', 'CLIENT' or 'SERVER'
-[[dependencies.${mod_id}]]
+[[dependencies.${ mod_id }]]
 modId = "minecraft"
-type="required" #mandatory (Can be one of "required", "optional", "incompatible" or "discouraged")
+type = "required" #mandatory (Can be one of "required", "optional", "incompatible" or "discouraged")
 versionRange = "${minecraft_version_range}"
 ordering = "NONE"
 side = "BOTH"
@@ -35,63 +36,63 @@ side = "BOTH"
 #[features.${mod_id}]
 #openGLVersion="[3.2,)"
 
-[[dependencies.${mod_id}]]
+[[dependencies.${ mod_id }]]
 modId = "applecrates_byg"
-type="optional" #mandatory (Can be one of "required", "optional", "incompatible" or "discouraged")
+type = "optional" #mandatory (Can be one of "required", "optional", "incompatible" or "discouraged")
 versionRange = "[0,)"
 ordering = "BEFORE"
 side = "BOTH"
-[[dependencies.${mod_id}]]
+[[dependencies.${ mod_id }]]
 modId = "applecrates_bop"
-type="optional" #mandatory (Can be one of "required", "optional", "incompatible" or "discouraged")
+type = "optional" #mandatory (Can be one of "required", "optional", "incompatible" or "discouraged")
 versionRange = "[0,)"
 ordering = "BEFORE"
 side = "BOTH"
-[[dependencies.${mod_id}]]
+[[dependencies.${ mod_id }]]
 modId = "applecrates_botania"
-type="optional" #mandatory (Can be one of "required", "optional", "incompatible" or "discouraged")
+type = "optional" #mandatory (Can be one of "required", "optional", "incompatible" or "discouraged")
 versionRange = "[0,)"
 ordering = "BEFORE"
 side = "BOTH"
-[[dependencies.${mod_id}]]
+[[dependencies.${ mod_id }]]
 modId = "applecrates_intdyn"
-type="optional" #mandatory (Can be one of "required", "optional", "incompatible" or "discouraged")
+type = "optional" #mandatory (Can be one of "required", "optional", "incompatible" or "discouraged")
 versionRange = "[0,)"
 ordering = "BEFORE"
 side = "BOTH"
-[[dependencies.${mod_id}]]
+[[dependencies.${ mod_id }]]
 modId = "applecrates_premwood"
-type="optional" #mandatory (Can be one of "required", "optional", "incompatible" or "discouraged")
+type = "optional" #mandatory (Can be one of "required", "optional", "incompatible" or "discouraged")
 versionRange = "[0,)"
 ordering = "BEFORE"
 side = "BOTH"
-[[dependencies.${mod_id}]]
+[[dependencies.${ mod_id }]]
 modId = "applecrates_solarforge"
-type="optional" #mandatory (Can be one of "required", "optional", "incompatible" or "discouraged")
+type = "optional" #mandatory (Can be one of "required", "optional", "incompatible" or "discouraged")
 versionRange = "[0,)"
 ordering = "BEFORE"
 side = "BOTH"
-[[dependencies.${mod_id}]]
+[[dependencies.${ mod_id }]]
 modId = "applecrates_fruit"
-type="optional" #mandatory (Can be one of "required", "optional", "incompatible" or "discouraged")
+type = "optional" #mandatory (Can be one of "required", "optional", "incompatible" or "discouraged")
 versionRange = "[0,)"
 ordering = "BEFORE"
 side = "BOTH"
-[[dependencies.${mod_id}]]
+[[dependencies.${ mod_id }]]
 modId = "applecrates_malum"
-type="optional" #mandatory (Can be one of "required", "optional", "incompatible" or "discouraged")
+type = "optional" #mandatory (Can be one of "required", "optional", "incompatible" or "discouraged")
 versionRange = "[0,)"
 ordering = "BEFORE"
 side = "BOTH"
-[[dependencies.${mod_id}]]
+[[dependencies.${ mod_id }]]
 modId = "applecrates_nourished"
-type="optional" #mandatory (Can be one of "required", "optional", "incompatible" or "discouraged")
+type = "optional" #mandatory (Can be one of "required", "optional", "incompatible" or "discouraged")
 versionRange = "[0,)"
 ordering = "BEFORE"
 side = "BOTH"
-[[dependencies.${mod_id}]]
+[[dependencies.${ mod_id }]]
 modId = "applecrates_tcon"
-type="optional" #mandatory (Can be one of "required", "optional", "incompatible" or "discouraged")
+type = "optional" #mandatory (Can be one of "required", "optional", "incompatible" or "discouraged")
 versionRange = "[0,)"
 ordering = "BEFORE"
 side = "BOTH"

@@ -1,7 +1,7 @@
 package jackdaw.applecrates.container.factory;
 
 import jackdaw.applecrates.api.GeneralRegistry;
-import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
+import net.fabricmc.fabric.api.menu.v1.ExtendedMenuProvider;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
@@ -9,7 +9,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuConstructor;
 
-public class CrateMenuFactory implements ExtendedScreenHandlerFactory<GeneralRegistry.CrateData> {
+public class CrateMenuFactory implements ExtendedMenuProvider<GeneralRegistry.CrateData> {
 
     final MenuConstructor menuConstructor;
     final boolean isunlimited;

@@ -4,7 +4,7 @@ import jackdaw.applecrates.Constants;
 import jackdaw.applecrates.block.blockentity.CrateBlockEntityBase;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
 
@@ -21,13 +21,13 @@ public class CrateMenuBuyer extends CrateMenu {
     }
 
     @Override
-    public void clicked(int slotID, int mouseButton, ClickType click, Player player) {
+    public void clicked(int slotID, int mouseButton, ContainerInput click, Player player) {
         if (slotID == Constants.PAYSLOT) {
             super.clicked(slotID, mouseButton, click, player);
             updateSellItem();
         } else if (slotID == Constants.OUTSLOT) {
             if (mouseButton != 0
-                    || (!(click.equals(ClickType.PICKUP) || click.equals(ClickType.QUICK_MOVE)))
+                    || (!(click.equals(ContainerInput.PICKUP) || click.equals(ContainerInput.QUICK_MOVE)))
                     || adapter.getInteractableTradeItem(1).isEmpty()
                     || (!getCarried().isEmpty() && getCarried().getCount() + adapter.getInteractableTradeItem(1).getCount() > getCarried().getMaxStackSize()))
                 return;

@@ -1,6 +1,6 @@
 package jackdaw.applecrates.client.screen.widget;
 
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -23,9 +23,9 @@ public abstract class SaleButton extends Button.Plain implements HoverTooltipBut
         return wrapDefaultNarrationMessage(narratorText);
     }
 
-    public void renderToolTip(GuiGraphics graphics, int pMouseX, int pMouseY) {
+    public void renderToolTip(GuiGraphicsExtractor graphics, int pMouseX, int pMouseY) {
 
     }
 
-    public abstract void doRenderTip(GuiGraphics graphics, int pMouseX, int pMouseY, int slot);
+    public abstract void doRenderTip(GuiGraphicsExtractor graphics, int pMouseX, int pMouseY, int slot);
 }

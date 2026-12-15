@@ -5,13 +5,14 @@ import jackdaw.applecrates.Content;
 import jackdaw.applecrates.client.screen.widget.*;
 import jackdaw.applecrates.container.CrateMenuOwner;
 import jackdaw.applecrates.item.datacomponent.CoinCounter;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.StringUtil;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -28,9 +29,7 @@ public class CrateScreenOwner extends CrateScreen<CrateMenuOwner> {
     private boolean cancelFocusChange = false;
 
     public CrateScreenOwner(CrateMenuOwner menu, Inventory playerInventory, Component title) {
-        super(menu, playerInventory, Component.translatable(title.getString()));
-        this.imageWidth = 198;
-        this.imageHeight = 194;
+        super(menu, playerInventory, Component.translatable(title.getString()), 198, 194);
         this.inventoryLabelX = titleLabelX + 8;
         this.inventoryLabelY = titleLabelY + 90;
     }
@@ -62,19 +61,20 @@ public class CrateScreenOwner extends CrateScreen<CrateMenuOwner> {
                         Component.translatable("crate.add.owner")
                 ));
 
-        this.confirmAddOwnerButton = addWidget( // we manually render this above everything else
-                new ConfirmAddOwnerButton(
-                        this.guiStartX + 151,
-                        this.guiStartY + 37,
-                        Component.translatable("crate.add.owner.confirm"),
-                        button -> {
-                            if (!this.inputField.getValue().isBlank())
-                                Content.addOwnerButton.accept(this.inputField.getValue());
-                            addOwnerButton.isOn = !addOwnerButton.isOn;
-                            toggleOverlay();
-                        }
-                )
+        var addOwnerWidget = new ConfirmAddOwnerButton(
+                this.guiStartX + 151,
+                this.guiStartY + 37,
+                Component.translatable("crate.add.owner.confirm"),
+                button -> {
+                    if (!this.inputField.getValue().isBlank() && StringUtil.isValidPlayerName(this.inputField.getValue()))
+                        Content.addOwnerButton.accept(this.inputField.getValue());
+                    addOwnerButton.isOn = !addOwnerButton.isOn;
+                    toggleOverlay();
+                }
         );
+        addOwnerWidget.active = StringUtil.isValidPlayerName(this.inputField.getValue());
+        // we manually render this above everything else
+        this.confirmAddOwnerButton = addWidget(addOwnerWidget);
 
         this.addOwnerButton = addRenderableWidget(
                 new AddOwnerButton(
@@ -126,9 +126,14 @@ public class CrateScreenOwner extends CrateScreen<CrateMenuOwner> {
     }
 
     @Override
-    public void render(GuiGraphics graphics, int pMouseX, int pMouseY, float pPartialTick) {
-        this.renderBackground(graphics, pMouseX, pMouseY, pPartialTick);
-        super.render(graphics, pMouseX, pMouseY, pPartialTick);
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+        graphics.blit(RenderPipelines.GUI_TEXTURED, OWNER, guiStartX, guiStartY, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
+        graphics.nextStratum();
+
+        this.extractContents(graphics, mouseX, mouseY, a);
+
+        this.inputField.renderBgCustom(graphics);
+
         if (!(menu.adapter.getSavedTradeSlotsItem(0).isEmpty() && menu.adapter.getSavedTradeSlotsItem(1).isEmpty()) && menu.adapter.getInteractableTradeItem(0).isEmpty() && menu.adapter.getInteractableTradeItem(1).isEmpty())
             graphics.blitSprite(RenderPipelines.GUI_TEXTURED, TRADE_ARROW_SPRITE, guiStartX + 100, guiStartY + 79, 10, 9, 0xff00ff00);
         if (!isSamePayout())
@@ -147,37 +152,30 @@ public class CrateScreenOwner extends CrateScreen<CrateMenuOwner> {
         }
 
         graphics.nextStratum();
-        this.inputField.render(graphics, pMouseX, pMouseY, pPartialTick);
+        this.inputField.extractRenderState(graphics, mouseX, mouseY, a);
         if (this.confirmAddOwnerButton.visible)
-            this.confirmAddOwnerButton.render(graphics, pMouseX, pMouseY, pPartialTick);
+            this.confirmAddOwnerButton.extractRenderState(graphics, mouseX, mouseY, a);
 
-        this.renderTooltip(graphics, pMouseX, pMouseY);
+        this.extractCarriedItem(graphics, mouseX, mouseY);
+        this.extractSnapbackItem(graphics);
+        this.extractTooltip(graphics, mouseX, mouseY);
     }
 
     //slots are invisible for aesthetic and syncing purposes. draw itemstacks by hand
-    private void renderTrade(GuiGraphics graphics, int slotId, int x, int y) {
+    private void renderTrade(GuiGraphicsExtractor graphics, int slotId, int x, int y) {
         if ((!menu.adapter.getInteractableTradeItem(slotId).isEmpty()) || !menu.adapter.getSavedTradeSlotsItem(slotId).isEmpty()) {
             ItemStack saleStack = !menu.adapter.getInteractableTradeItem(slotId).isEmpty() ? menu.adapter.getInteractableTradeItem(slotId) : menu.adapter.getSavedTradeSlotsItem(slotId);
             int xo = slotId == 0 ? 72 : 72 + 41;
             int yo = 75;
-            graphics.renderFakeItem(saleStack, x + xo, y + yo);
-            graphics.renderItemDecorations(this.font, saleStack, x + xo, y + yo);
+            graphics.fakeItem(saleStack, x + xo, y + yo);
+            graphics.itemDecorations(this.font, saleStack, x + xo, y + yo);
         }
-    }
-
-    @Override
-    protected void renderBg(GuiGraphics graphics, float pPartialTick, int pMouseX, int pMouseY) {
-        graphics.blit(RenderPipelines.GUI_TEXTURED, OWNER, guiStartX, guiStartY, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
-        graphics.nextStratum();
-        this.inputField.renderBgCustom(graphics);
     }
 
     @Override
     protected void containerTick() {
         super.containerTick();
         //TODO check if removing this unexisting method breaks stuff
-//        if (this.inputField.isVisible())
-//            this.inputField.tick();
     }
 
     @Override
@@ -188,12 +186,12 @@ public class CrateScreenOwner extends CrateScreen<CrateMenuOwner> {
     }
 
     @Override
-    protected void renderTooltip(GuiGraphics g, int x, int y) {
-        super.renderTooltip(g, x, y);
+    protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+        super.extractTooltip(graphics, mouseX, mouseY);
         for (var ren : children()) {
             if (ren instanceof HoverTooltipButton htb && ren instanceof AbstractWidget widget) {
                 if (widget.active && widget.isHovered() && widget.visible) {
-                    htb.renderToolTip(g, x, y);
+                    htb.renderToolTip(graphics, mouseX, mouseY);
                 }
             }
         }
@@ -212,11 +210,11 @@ public class CrateScreenOwner extends CrateScreen<CrateMenuOwner> {
         }
 
         @Override
-        public void doRenderTip(GuiGraphics graphics, int pMouseX, int pMouseY, int slot) {
+        public void doRenderTip(GuiGraphicsExtractor graphics, int pMouseX, int pMouseY, int slot) {
         }
 
         @Override
-        public void renderToolTip(GuiGraphics graphics, int pMouseX, int pMouseY) {
+        public void renderToolTip(GuiGraphicsExtractor graphics, int pMouseX, int pMouseY) {
             ItemStack pay = menu.adapter.getSavedTradeSlotsItem(0);
             ItemStack result = menu.adapter.getSavedTradeSlotsItem(1);
 
@@ -234,11 +232,6 @@ public class CrateScreenOwner extends CrateScreen<CrateMenuOwner> {
                     graphics.setComponentTooltipForNextFrame(CrateScreenOwner.this.font, List.of(this.getHovertext()), pMouseX, pMouseY);
                 }
             }
-        }
-
-        @Override
-        protected void renderContents(GuiGraphics guiGraphics, int i, int i1, float v) {
-            super.renderContents(guiGraphics, i, i1, v);
         }
     }
 }

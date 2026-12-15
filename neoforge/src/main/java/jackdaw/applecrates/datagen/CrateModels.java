@@ -9,6 +9,7 @@ import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
 import net.minecraft.client.data.models.model.*;
+import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.resources.Identifier;
 
@@ -33,7 +34,7 @@ public class CrateModels extends ModelProvider {
                 var textureSlots = Set.of(TextureSlot.PARTICLE, TextureSlot.create("0", TextureSlot.TEXTURE));
                 var template = new ModelTemplate(Optional.of(ModelLocationUtils.decorateBlockModelLocation(baseModel.toString())), Optional.of(""), textureSlots.toArray(textureSlots.toArray(new TextureSlot[0]))).extend().build();
                 var textureMap = new TextureMapping();
-                textureSlots.forEach(textureSlot -> textureMap.put(textureSlot, existingTexture));
+                textureSlots.forEach(textureSlot -> textureMap.put(textureSlot, new Material(existingTexture)));
                 var block = CrateWoodType.getBlock(crateWoodType);
                 var provider = TexturedModel.createDefault(b -> textureMap, template);
                 blockModel.createHorizontallyRotatedBlock(block, provider);

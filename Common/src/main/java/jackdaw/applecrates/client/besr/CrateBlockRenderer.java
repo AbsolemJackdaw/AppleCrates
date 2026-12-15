@@ -9,11 +9,9 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.renderer.entity.ItemFrameRenderer;
-import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
-import net.minecraft.client.renderer.state.CameraRenderState;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
@@ -40,11 +38,12 @@ public class CrateBlockRenderer implements BlockEntityRenderer<CrateBlockEntityB
         BlockEntityRenderer.super.extractRenderState(blockEntity, renderState, partialTick, cameraPosition, breakProgress);
         renderState.stackHandler = blockEntity.stackHandler;
         renderState.isUnlimitedShop = blockEntity.isUnlimitedShop;
+        renderState.rotation = blockEntity.getBlockState().getValue(CrateBlockBase.FACING).toYRot();
     }
 
     @Override
     public void submit(CrateBlockRenderState state, PoseStack stack, SubmitNodeCollector submitNodeCollector, CameraRenderState cameraRenderState) {
-        float blockRotation = state.blockState.getValue(CrateBlockBase.FACING).toYRot();
+        float blockRotation = state.rotation;
         var stackHandler = state.stackHandler;
         ItemStack selling = stackHandler.getSavedTradeSlotsItem(1);
         if (!selling.isEmpty()) {
@@ -56,7 +55,7 @@ public class CrateBlockRenderer implements BlockEntityRenderer<CrateBlockEntityB
                 stack.pushPose();
 
                 //prepare normalisation of crate rotation in shown itemstacks
-                int angleSimp = (int) state.blockState.getValue(CrateBlockBase.FACING).toYRot() / 90;
+                int angleSimp = (int) state.rotation / 90;
                 float xoff = angleSimp == 1 || angleSimp == 2 ? 1.0f : 0.0f;
                 float zoff = angleSimp == 2 || angleSimp == 3 ? 1.0f : 0.0f;
                 float zfront = angleSimp % 2 == 1 ? (0.5f * (angleSimp == 3 ? -1 : 1)) : 0f;

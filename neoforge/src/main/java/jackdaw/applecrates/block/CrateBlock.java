@@ -5,7 +5,6 @@ import jackdaw.applecrates.block.blockentity.CrateBlockEntity;
 import jackdaw.applecrates.block.blockentity.CrateBlockEntityBase;
 import jackdaw.applecrates.container.CrateMenuBuyerService;
 import jackdaw.applecrates.container.CrateMenuOwnerService;
-import jackdaw.applecrates.container.StackHandlerAdapter;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;

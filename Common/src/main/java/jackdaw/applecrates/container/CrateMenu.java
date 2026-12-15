@@ -9,7 +9,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -76,8 +76,8 @@ public class CrateMenu extends AbstractContainerMenu {
     }
 
     @Override
-    public void clicked(int $$0, int $$1, ClickType $$2, Player $$3) {
-        super.clicked($$0, $$1, $$2, $$3);
+    public void clicked(int slotID, int mouseButton, ContainerInput click, Player player) {
+        super.clicked(slotID, mouseButton, click, player);
         markCrateChanged();
     }
 
@@ -97,7 +97,7 @@ public class CrateMenu extends AbstractContainerMenu {
 
     @Override
     public void removed(Player pPlayer) {
-        pPlayer.getInventory().placeItemBackInInventory(this.adapter.getInteractableTradeItem(0));
+        pPlayer.getInventory().placeItemBackInInventory(this.adapter.getInteractableTradeItem(0)); /*;Prediction.PREDICTED for 26.3*/
         this.adapter.setInteractableTradeItem(0, ItemStack.EMPTY);
 
         super.removed(pPlayer);

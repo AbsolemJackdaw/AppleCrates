@@ -6,7 +6,7 @@ import jackdaw.applecrates.block.blockentity.CrateBlockEntityBase;
 import jackdaw.applecrates.item.datacomponent.CoinCounter;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
 
@@ -28,11 +28,11 @@ public class CrateMenuOwner extends CrateMenu {
     }
 
     @Override
-    public void clicked(int slotID, int mouseButton, ClickType click, Player player) {
+    public void clicked(int slotID, int mouseButton, ContainerInput click, Player player) {
         if (slotID == Constants.MONEYSLOT && this.getCarried().isEmpty()) {
-            if (click.equals(ClickType.PICKUP)) {
+            if (click.equals(ContainerInput.PICKUP)) {
                 this.setCarried(pickUpPayment());
-            } else if (click.equals(ClickType.QUICK_MOVE)) {
+            } else if (click.equals(ContainerInput.QUICK_MOVE)) {
                 //custom quickmove code because of locking down the payment slot so noone takes out anything ever
                 this.moveItemStackTo(pickUpPayment(), Constants.PLAYERSTARTSLOT, Constants.PLAYERENDSLOT, false);
             }

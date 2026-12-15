@@ -6,9 +6,9 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 public class ServerNetwork {
 
     public static void registerServerPackets() {
-        PayloadTypeRegistry.playC2S().register(PacketId.SPACKET_ADDOWNER_TYPE, PacketId.SPACKET_ADDOWNER_CODEC);
-        PayloadTypeRegistry.playC2S().register(PacketId.SPACKET_TRADE_TYPE, PacketId.SPACKET_TRADE_CODEC);
-        PayloadTypeRegistry.playC2S().register(PacketId.SPACKET_SALE_TYPE, PacketId.SPACKET_SALE_CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(PacketId.SPACKET_ADDOWNER_TYPE, PacketId.SPACKET_ADDOWNER_CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(PacketId.SPACKET_TRADE_TYPE, PacketId.SPACKET_TRADE_CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(PacketId.SPACKET_SALE_TYPE, PacketId.SPACKET_SALE_CODEC);
     }
 
     public static void registerPayloads() {

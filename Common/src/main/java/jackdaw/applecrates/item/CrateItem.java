@@ -1,9 +1,5 @@
 package jackdaw.applecrates.item;
 
-import jackdaw.applecrates.api.AppleCrateAPI;
-import jackdaw.applecrates.api.CrateWoodType;
-import jackdaw.applecrates.block.CrateBlockBase;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;

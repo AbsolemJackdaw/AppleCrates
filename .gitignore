@@ -21,3 +21,120 @@ build
 # other
 eclipse
 run
+/fabric/runs/client/crash-reports/crash-2026-12-15_11.40.23-client.txt
+/fabric/runs/client/data/fabric_default_resource_packs.json
+/fabric/runs/client/downloads/log.json
+/fabric/runs/client/logs/2026-12-15-1.log.gz
+/fabric/runs/client/logs/debug.log
+/fabric/runs/client/logs/debug-1.log.gz
+/fabric/runs/client/logs/latest.log
+/fabric/runs/client/saves/New World/data/minecraft/custom_boss_events.dat
+/fabric/runs/client/saves/New World/data/minecraft/game_rules.dat
+/fabric/runs/client/saves/New World/data/minecraft/random_sequences.dat
+/fabric/runs/client/saves/New World/data/minecraft/scheduled_events.dat
+/fabric/runs/client/saves/New World/data/minecraft/scoreboard.dat
+/fabric/runs/client/saves/New World/data/minecraft/stopwatches.dat
+/fabric/runs/client/saves/New World/data/minecraft/wandering_trader.dat
+/fabric/runs/client/saves/New World/data/minecraft/weather.dat
+/fabric/runs/client/saves/New World/data/minecraft/world_clocks.dat
+/fabric/runs/client/saves/New World/data/minecraft/world_gen_settings.dat
+/fabric/runs/client/saves/New World/dimensions/minecraft/overworld/data/minecraft/chunk_tickets.dat
+/fabric/runs/client/saves/New World/dimensions/minecraft/overworld/data/minecraft/raids.dat
+/fabric/runs/client/saves/New World/dimensions/minecraft/overworld/data/minecraft/world_border.dat
+/fabric/runs/client/saves/New World/dimensions/minecraft/overworld/entities/r.0.0.mca
+/fabric/runs/client/saves/New World/dimensions/minecraft/overworld/entities/r.0.-1.mca
+/fabric/runs/client/saves/New World/dimensions/minecraft/overworld/entities/r.-1.0.mca
+/fabric/runs/client/saves/New World/dimensions/minecraft/overworld/entities/r.-1.-1.mca
+/fabric/runs/client/saves/New World/dimensions/minecraft/overworld/poi/r.0.0.mca
+/fabric/runs/client/saves/New World/dimensions/minecraft/overworld/poi/r.0.-1.mca
+/fabric/runs/client/saves/New World/dimensions/minecraft/overworld/poi/r.1.0.mca
+/fabric/runs/client/saves/New World/dimensions/minecraft/overworld/poi/r.1.-1.mca
+/fabric/runs/client/saves/New World/dimensions/minecraft/overworld/poi/r.-1.0.mca
+/fabric/runs/client/saves/New World/dimensions/minecraft/overworld/poi/r.-1.-1.mca
+/fabric/runs/client/saves/New World/dimensions/minecraft/overworld/region/r.0.0.mca
+/fabric/runs/client/saves/New World/dimensions/minecraft/overworld/region/r.0.-1.mca
+/fabric/runs/client/saves/New World/dimensions/minecraft/overworld/region/r.1.0.mca
+/fabric/runs/client/saves/New World/dimensions/minecraft/overworld/region/r.1.-1.mca
+/fabric/runs/client/saves/New World/dimensions/minecraft/overworld/region/r.-1.0.mca
+/fabric/runs/client/saves/New World/dimensions/minecraft/overworld/region/r.-1.-1.mca
+/fabric/runs/client/saves/New World/dimensions/minecraft/the_end/data/minecraft/chunk_tickets.dat
+/fabric/runs/client/saves/New World/dimensions/minecraft/the_end/data/minecraft/ender_dragon_fight.dat
+/fabric/runs/client/saves/New World/dimensions/minecraft/the_end/data/minecraft/raids.dat
+/fabric/runs/client/saves/New World/dimensions/minecraft/the_end/data/minecraft/world_border.dat
+/fabric/runs/client/saves/New World/dimensions/minecraft/the_nether/data/minecraft/chunk_tickets.dat
+/fabric/runs/client/saves/New World/dimensions/minecraft/the_nether/data/minecraft/raids.dat
+/fabric/runs/client/saves/New World/dimensions/minecraft/the_nether/data/minecraft/world_border.dat
+/fabric/runs/client/saves/New World/players/advancements/37196d8f-36df-357d-b90d-2af59c6852f6.json
+/fabric/runs/client/saves/New World/players/advancements/f2ba1573-0c0d-3978-bb86-e2dc9c0eb9a4.json
+/fabric/runs/client/saves/New World/players/data/37196d8f-36df-357d-b90d-2af59c6852f6.dat
+/fabric/runs/client/saves/New World/players/data/37196d8f-36df-357d-b90d-2af59c6852f6.dat_old
+/fabric/runs/client/saves/New World/players/data/f2ba1573-0c0d-3978-bb86-e2dc9c0eb9a4.dat
+/fabric/runs/client/saves/New World/players/stats/37196d8f-36df-357d-b90d-2af59c6852f6.json
+/fabric/runs/client/saves/New World/players/stats/f2ba1573-0c0d-3978-bb86-e2dc9c0eb9a4.json
+/fabric/runs/client/saves/New World/icon.png
+/fabric/runs/client/saves/New World/level.dat
+/fabric/runs/client/saves/New World/level.dat_old
+/fabric/runs/client/saves/New World/session.lock
+/fabric/runs/client/options.txt
+/fabric/runs/client/usercache.json
+/neoforge/runs/client/.cache/jij/909b72f1d8225a13c4f00a23b3a5d04217543745de857d98694d4943708fc969/net.neoforged.neoforge-coremods-26.1.2.130.jar
+/neoforge/runs/client/.cache/jij/f0c3e3c1ad835b80e70cb3f78359b71f107f74689523b4fb391f160ee487cfbf/mixinextras-neoforge-0.5.5.jar
+/neoforge/runs/client/config/apple_crates_client.toml
+/neoforge/runs/client/config/fml.toml
+/neoforge/runs/client/config/neoforge-client.toml
+/neoforge/runs/client/config/neoforge-common.toml
+/neoforge/runs/client/config/neoforge-server.toml
+/neoforge/runs/client/downloads/log.json
+/neoforge/runs/client/logs/debug.log
+/neoforge/runs/client/logs/latest.log
+/neoforge/runs/client/saves/New World/data/minecraft/custom_boss_events.dat
+/neoforge/runs/client/saves/New World/data/minecraft/game_rules.dat
+/neoforge/runs/client/saves/New World/data/minecraft/random_sequences.dat
+/neoforge/runs/client/saves/New World/data/minecraft/scheduled_events.dat
+/neoforge/runs/client/saves/New World/data/minecraft/scoreboard.dat
+/neoforge/runs/client/saves/New World/data/minecraft/stopwatches.dat
+/neoforge/runs/client/saves/New World/data/minecraft/wandering_trader.dat
+/neoforge/runs/client/saves/New World/data/minecraft/weather.dat
+/neoforge/runs/client/saves/New World/data/minecraft/world_clocks.dat
+/neoforge/runs/client/saves/New World/data/minecraft/world_gen_settings.dat
+/neoforge/runs/client/saves/New World/dimensions/minecraft/overworld/data/minecraft/chunk_tickets.dat
+/neoforge/runs/client/saves/New World/dimensions/minecraft/overworld/data/minecraft/raids.dat
+/neoforge/runs/client/saves/New World/dimensions/minecraft/overworld/data/minecraft/world_border.dat
+/neoforge/runs/client/saves/New World/dimensions/minecraft/overworld/data/neoforge/data_attachments.dat
+/neoforge/runs/client/saves/New World/dimensions/minecraft/overworld/entities/r.0.0.mca
+/neoforge/runs/client/saves/New World/dimensions/minecraft/overworld/entities/r.0.1.mca
+/neoforge/runs/client/saves/New World/dimensions/minecraft/overworld/entities/r.-1.0.mca
+/neoforge/runs/client/saves/New World/dimensions/minecraft/overworld/entities/r.-1.1.mca
+/neoforge/runs/client/saves/New World/dimensions/minecraft/overworld/poi/r.0.0.mca
+/neoforge/runs/client/saves/New World/dimensions/minecraft/overworld/poi/r.0.1.mca
+/neoforge/runs/client/saves/New World/dimensions/minecraft/overworld/poi/r.1.0.mca
+/neoforge/runs/client/saves/New World/dimensions/minecraft/overworld/poi/r.1.1.mca
+/neoforge/runs/client/saves/New World/dimensions/minecraft/overworld/poi/r.-1.0.mca
+/neoforge/runs/client/saves/New World/dimensions/minecraft/overworld/poi/r.-1.1.mca
+/neoforge/runs/client/saves/New World/dimensions/minecraft/overworld/region/r.0.0.mca
+/neoforge/runs/client/saves/New World/dimensions/minecraft/overworld/region/r.0.1.mca
+/neoforge/runs/client/saves/New World/dimensions/minecraft/overworld/region/r.1.0.mca
+/neoforge/runs/client/saves/New World/dimensions/minecraft/overworld/region/r.1.1.mca
+/neoforge/runs/client/saves/New World/dimensions/minecraft/overworld/region/r.-1.0.mca
+/neoforge/runs/client/saves/New World/dimensions/minecraft/overworld/region/r.-1.1.mca
+/neoforge/runs/client/saves/New World/dimensions/minecraft/the_end/data/minecraft/chunk_tickets.dat
+/neoforge/runs/client/saves/New World/dimensions/minecraft/the_end/data/minecraft/ender_dragon_fight.dat
+/neoforge/runs/client/saves/New World/dimensions/minecraft/the_end/data/minecraft/raids.dat
+/neoforge/runs/client/saves/New World/dimensions/minecraft/the_end/data/minecraft/world_border.dat
+/neoforge/runs/client/saves/New World/dimensions/minecraft/the_end/data/neoforge/data_attachments.dat
+/neoforge/runs/client/saves/New World/dimensions/minecraft/the_nether/data/minecraft/chunk_tickets.dat
+/neoforge/runs/client/saves/New World/dimensions/minecraft/the_nether/data/minecraft/raids.dat
+/neoforge/runs/client/saves/New World/dimensions/minecraft/the_nether/data/minecraft/world_border.dat
+/neoforge/runs/client/saves/New World/dimensions/minecraft/the_nether/data/neoforge/data_attachments.dat
+/neoforge/runs/client/saves/New World/players/advancements/380df991-f603-344c-a090-369bad2a924a.json
+/neoforge/runs/client/saves/New World/players/data/380df991-f603-344c-a090-369bad2a924a.dat
+/neoforge/runs/client/saves/New World/players/data/380df991-f603-344c-a090-369bad2a924a.dat_old
+/neoforge/runs/client/saves/New World/players/stats/380df991-f603-344c-a090-369bad2a924a.json
+/neoforge/runs/client/saves/New World/serverconfig/readme.txt
+/neoforge/runs/client/saves/New World/icon.png
+/neoforge/runs/client/saves/New World/level.dat
+/neoforge/runs/client/saves/New World/level.dat_old
+/neoforge/runs/client/saves/New World/session.lock
+/neoforge/runs/client/options.txt
+/neoforge/runs/client/usercache.json
+/neoforge/runs/client/usernamecache.json

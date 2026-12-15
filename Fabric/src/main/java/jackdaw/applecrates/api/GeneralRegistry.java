@@ -7,10 +7,10 @@ import jackdaw.applecrates.block.blockentity.CrateBlockEntity;
 import jackdaw.applecrates.container.*;
 import jackdaw.applecrates.item.CrateItem;
 import jackdaw.applecrates.item.datacomponent.CoinCounter;
-import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroupEntries;
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTabOutput;
+import net.fabricmc.fabric.api.menu.v1.ExtendedMenuType;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
-import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerType;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -19,8 +19,8 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -41,11 +41,11 @@ public class GeneralRegistry {
         );
     }
 
-    public static final ExtendedScreenHandlerType<CrateMenuOwner, ?> CRATE_MENU_OWNER = new ExtendedScreenHandlerType<>((syncId, inventory, data) -> {
+    public static final ExtendedMenuType<CrateMenuOwner, ?> CRATE_MENU_OWNER = new ExtendedMenuType<>((syncId, inventory, data) -> {
         boolean unlimited = data.unlimited();
         return new CrateMenuOwnerService(syncId, inventory, new StackHandlerAdapter(), unlimited);
     }, CrateData.MENU_CODEC);
-    public static final ExtendedScreenHandlerType<CrateMenuBuyer, ?> CRATE_MENU_BUYER = new ExtendedScreenHandlerType<>((syncId, inventory, data) -> {
+    public static final ExtendedMenuType<CrateMenuBuyer, ?> CRATE_MENU_BUYER = new ExtendedMenuType<>((syncId, inventory, data) -> {
         boolean unlimited = data.unlimited();
         return new CrateMenuBuyerService(syncId, inventory, new StackHandlerAdapter(), unlimited);
     }, CrateData.MENU_CODEC);
@@ -81,13 +81,13 @@ public class GeneralRegistry {
         Registry.register(BuiltInRegistries.MENU, Identifier.fromNamespaceAndPath(Constants.MODID, "crate_menu_buyer"), CRATE_MENU_BUYER);
         Content.populateMenus();
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, Identifier.fromNamespaceAndPath(Constants.MODID, "tab.crate"), tab);
-        ItemGroupEvents.modifyEntriesEvent(BuiltInRegistries.CREATIVE_MODE_TAB.getResourceKey(tab).get()).register(GeneralRegistry::populateTab);
+        CreativeModeTabEvents.modifyOutputEvent(BuiltInRegistries.CREATIVE_MODE_TAB.getResourceKey(tab).get()).register(GeneralRegistry::populateTab);
         var dataComponentRegistryResult = Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, Identifier.fromNamespaceAndPath(Constants.MODID, "coin_counter"), DataComponentType.<CoinCounter>builder().persistent(Content.DATA_COIN_CODEC).build());
         Content.coinCounter = dataComponentRegistryResult;
     }
 
 
-    private static void populateTab(FabricItemGroupEntries entries) {
+    private static void populateTab(FabricCreativeModeTabOutput entries) {
         TAB_BLOCKS.forEach(entries::accept);
     }
 

@@ -5,7 +5,7 @@ import jackdaw.applecrates.Content;
 import jackdaw.applecrates.client.screen.widget.HoverTooltipButton;
 import jackdaw.applecrates.client.screen.widget.SaleButton;
 import jackdaw.applecrates.container.CrateMenuBuyer;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
@@ -21,9 +21,7 @@ public class CrateScreenBuyer extends CrateScreen<CrateMenuBuyer> {
     private static final Identifier BUYER = Identifier.fromNamespaceAndPath(Constants.MODID, "textures/gui/buyer.png");
 
     public CrateScreenBuyer(CrateMenuBuyer menu, Inventory playerInventory, Component title) {
-        super(menu, playerInventory, Component.translatable(title.getString()));
-        this.imageWidth = 176;
-        this.imageHeight = 143;
+        super(menu, playerInventory, Component.translatable(title.getString()), 176, 143);
         this.inventoryLabelX = titleLabelX;
         this.inventoryLabelY = titleLabelY + 40;
     }
@@ -47,46 +45,40 @@ public class CrateScreenBuyer extends CrateScreen<CrateMenuBuyer> {
     }
 
     @Override
-    public void render(GuiGraphics graphics, int pMouseX, int pMouseY, float pPartialTick) {
-        this.renderBackground(graphics, pMouseX, pMouseY, pPartialTick);
-        super.render(graphics, pMouseX, pMouseY, pPartialTick);
-//        RenderSystem.enableBlend();
-//        RenderSystem.setShader(GameRenderer::getPositionTexShader);
-//        RenderSystem.setShaderTexture(0, TRADE_ARROW_SPRITE);
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+        graphics.blit(RenderPipelines.GUI_TEXTURED, BUYER, guiStartX, guiStartY, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
+        super.extractContents(graphics, mouseX, mouseY, a);
+
+
         if (menu.outOfStock() && !isUnlimitedShop())
             graphics.blitSprite(RenderPipelines.GUI_TEXTURED, TRADE_ARROW_SPRITE, guiStartX + 40, guiStartY + 24, 10, 9, 0xffff0000);
         else
             graphics.blitSprite(RenderPipelines.GUI_TEXTURED, TRADE_ARROW_SPRITE, guiStartX + 40, guiStartY + 24, 10, 9, 0xff00ff00);
-//        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
         renderTrade(graphics, 0, guiStartX, guiStartY);
         renderTrade(graphics, 1, guiStartX, guiStartY);
-
-        this.renderTooltip(graphics, pMouseX, pMouseY);
+        super.extractCarriedItem(graphics, mouseX, mouseY);
+        super.extractSnapbackItem(graphics);
+        this.extractTooltip(graphics, mouseX, mouseY);
     }
 
     //slots are invisible for aesthetic and syncing purposes. draw itemstacks by hand
-    private void renderTrade(GuiGraphics graphics, int slotId, int x, int y) {
+    private void renderTrade(GuiGraphicsExtractor graphics, int slotId, int x, int y) {
         if (!menu.adapter.getSavedTradeSlotsItem(slotId).isEmpty()) {
             ItemStack saleStack = menu.adapter.getSavedTradeSlotsItem(slotId);
             int xo = slotId == 0 ? 16 : 57;
             int yo = 20;
-            graphics.renderFakeItem(saleStack, x + xo, y + yo);
-            graphics.renderItemDecorations(this.font, saleStack, x + xo, y + yo);
+            graphics.fakeItem(saleStack, x + xo, y + yo);
+            graphics.itemDecorations(this.font, saleStack, x + xo, y + yo);
         }
     }
 
     @Override
-    protected void renderBg(GuiGraphics graphics, float pPartialTick, int pMouseX, int pMouseY) {
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BUYER, guiStartX, guiStartY, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
-    }
-
-    @Override
-    protected void renderTooltip(GuiGraphics g, int x, int y) {
-        super.renderTooltip(g, x, y);
+    protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+        super.extractTooltip(graphics, mouseX, mouseY);
         for (var childwidget : children()) {
             if (childwidget instanceof HoverTooltipButton hoverTooltipButton && childwidget instanceof AbstractWidget widget) {
                 if (widget.active && widget.isHovered() && widget.visible) {
-                    hoverTooltipButton.renderToolTip(g, x, y);
+                    hoverTooltipButton.renderToolTip(graphics, mouseX, mouseY);
                 }
             }
         }
@@ -103,16 +95,11 @@ public class CrateScreenBuyer extends CrateScreen<CrateMenuBuyer> {
         }
 
         @Override
-        protected void renderContents(GuiGraphics guiGraphics, int i, int i1, float v) {
-            super.renderContents(guiGraphics, i, i1, v);
+        public void doRenderTip(GuiGraphicsExtractor graphics, int pMouseX, int pMouseY, int slot) {
         }
 
         @Override
-        public void doRenderTip(GuiGraphics graphics, int pMouseX, int pMouseY, int slot) {
-        }
-
-        @Override
-        public void renderToolTip(GuiGraphics graphics, int pMouseX, int pMouseY) {
+        public void renderToolTip(GuiGraphicsExtractor graphics, int pMouseX, int pMouseY) {
             ItemStack pay = menu.adapter.getSavedTradeSlotsItem(0);
             ItemStack result = menu.adapter.getSavedTradeSlotsItem(1);
 
