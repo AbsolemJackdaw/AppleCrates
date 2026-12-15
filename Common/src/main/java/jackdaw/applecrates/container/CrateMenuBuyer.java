@@ -31,10 +31,11 @@ public class CrateMenuBuyer extends CrateMenu {
                     || adapter.getInteractableTradeItem(1).isEmpty()
                     || (!getCarried().isEmpty() && getCarried().getCount() + adapter.getInteractableTradeItem(1).getCount() > getCarried().getMaxStackSize()))
                 return;
-            super.clicked(slotID, mouseButton, click, player);
-            adapter.getInteractableTradeItem(0).shrink(adapter.getSavedTradeSlotsItem(0).getCount());
-            adapter.getCrateStock().updateStackInPaymentSlot(adapter.getSavedTradeSlotsItem(0), isUnlimitedShop);
-            updateSellItem();
+            if (adapter.getCrateStock().updateStackInPaymentSlot(adapter.getSavedTradeSlotsItem(0), isUnlimitedShop)) {
+                adapter.getInteractableTradeItem(0).shrink(adapter.getSavedTradeSlotsItem(0).getCount());
+                updateSellItem();
+                super.clicked(slotID, mouseButton, click, player);
+            }
         } else {
             super.clicked(slotID, mouseButton, click, player);
             updateSellItem();
