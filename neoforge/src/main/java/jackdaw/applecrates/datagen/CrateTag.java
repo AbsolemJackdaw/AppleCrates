@@ -19,7 +19,7 @@ public class CrateTag extends BlockTagsProvider {
     @Override
     protected void addTags(HolderLookup.Provider provider) {
         CrateWoodType.values().filter(crateWoodType -> crateWoodType.isFrom(modid)).forEach(crateWoodType -> {
-            tag(BlockTags.MINEABLE_WITH_AXE).addOptional(CrateWoodType.getBlock(crateWoodType));
+            tag(BlockTags.MINEABLE_WITH_AXE).add(crateWoodType.getBlockResourceKey());
         });
     }
 }

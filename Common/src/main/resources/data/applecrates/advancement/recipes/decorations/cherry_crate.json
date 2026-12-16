@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "applecrates:cherry_crate"
+        "recipes": "applecrates:cherry_crate"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

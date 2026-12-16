@@ -35,7 +35,7 @@ public class CrateModels extends ModelProvider {
                 var template = new ModelTemplate(Optional.of(ModelLocationUtils.decorateBlockModelLocation(baseModel.toString())), Optional.of(""), textureSlots.toArray(textureSlots.toArray(new TextureSlot[0]))).extend().build();
                 var textureMap = new TextureMapping();
                 textureSlots.forEach(textureSlot -> textureMap.put(textureSlot, new Material(existingTexture)));
-                var block = CrateWoodType.getBlock(crateWoodType);
+                var block = crateWoodType.getBlock();
                 var provider = TexturedModel.createDefault(b -> textureMap, template);
                 blockModel.createHorizontallyRotatedBlock(block, provider);
             } catch (WoodException e) {

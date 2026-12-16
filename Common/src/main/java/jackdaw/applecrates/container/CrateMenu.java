@@ -6,6 +6,7 @@ import jackdaw.applecrates.block.blockentity.CrateBlockEntityBase;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -97,7 +98,7 @@ public class CrateMenu extends AbstractContainerMenu {
 
     @Override
     public void removed(Player pPlayer) {
-        pPlayer.getInventory().placeItemBackInInventory(this.adapter.getInteractableTradeItem(0)); /*;Prediction.PREDICTED for 26.3*/
+        pPlayer.getInventory().placeItemBackInInventory(this.adapter.getInteractableTradeItem(0), Prediction.PREDICTED);
         this.adapter.setInteractableTradeItem(0, ItemStack.EMPTY);
 
         super.removed(pPlayer);

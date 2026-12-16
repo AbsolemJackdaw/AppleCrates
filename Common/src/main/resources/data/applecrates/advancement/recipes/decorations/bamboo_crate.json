@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "applecrates:bamboo_crate"
+        "recipes": "applecrates:bamboo_crate"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

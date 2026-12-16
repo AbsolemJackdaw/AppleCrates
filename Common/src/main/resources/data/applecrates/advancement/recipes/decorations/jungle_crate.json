@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "applecrates:jungle_crate"
+        "recipes": "applecrates:jungle_crate"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

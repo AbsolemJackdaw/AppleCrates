@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "applecrates:dark_oak_crate"
+        "recipes": "applecrates:dark_oak_crate"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

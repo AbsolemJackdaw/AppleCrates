@@ -66,8 +66,8 @@ public class CrateBlockRenderer implements BlockEntityRenderer<CrateBlockEntityB
                 float xAngle = (90.0f - 22.5f) * (xfront == 0 ? (zfront * (zfront < 0 ? 2f : -2f)) : (xfront * (xfront < 0 ? 2f : -2f)));
                 var angleBlockFacing = new Quaternionf().fromAxisAngleDeg(0, 1, 0, blockRotation + (angleSimp % 2 == 0 ? 180.0f : 1f));
                 var angleCrateIncline = new Quaternionf().fromAxisAngleDeg(1, 0, 0, xAngle);
-                stack.mulPose(angleBlockFacing);
-                stack.mulPose(angleCrateIncline);//do not merge quaternions!!!!
+                stack.rotate(angleBlockFacing);
+                stack.rotate(angleCrateIncline);//do not merge quaternions!!!!
 
                 /////////////do actual translation or offset here./////////////
                 //translate is z,x,y

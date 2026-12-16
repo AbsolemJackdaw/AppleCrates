@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "applecrates:acacia_crate"
+        "recipes": "applecrates:acacia_crate"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -5,7 +5,9 @@ import it.unimi.dsi.fastutil.objects.ObjectArraySet;
 import jackdaw.applecrates.api.exception.WoodException;
 import jackdaw.applecrates.block.blockentity.CrateBlockEntityBase;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -21,9 +23,9 @@ public class CrateWoodType {
     private final String yourModId;
     private final String compatId;
 
-    private String beName;
-    private Identifier Identifier;
-    private Identifier IdentifierBe;
+    private final String blockEntityName;
+    private final Identifier identifier;
+    private final Identifier blockEntityIdentifier;
 
 
     protected CrateWoodType(String compatId, String yourModId, String woodName) {
@@ -31,9 +33,9 @@ public class CrateWoodType {
         this.yourModId = yourModId;
         this.compatId = compatId; //compatId.equals("minecraft") ? "" :
 
-        beName = getBlockRegistryName() + "_be";
-        Identifier = Identifier.fromNamespaceAndPath(yourModId, getBlockRegistryName());
-        IdentifierBe = Identifier.fromNamespaceAndPath(yourModId, getBeRegistryName());
+        blockEntityName = getBlockRegistryName() + "_be";
+        identifier = Identifier.fromNamespaceAndPath(yourModId, getBlockRegistryName());
+        blockEntityIdentifier = Identifier.fromNamespaceAndPath(yourModId, getBeRegistryName());
     }
 
     public String getBlockRegistryName() {
@@ -48,7 +50,7 @@ public class CrateWoodType {
     }
 
     public String getBeRegistryName() {
-        return beName;
+        return blockEntityName;
     }
 
     public String name() {
@@ -79,19 +81,28 @@ public class CrateWoodType {
         return new CrateWoodType(compatId, yourModId, woodName);
     }
 
-    public static Block getBlock(CrateWoodType type) {
-        return BuiltInRegistries.BLOCK.getValue(type.getFullRegistryResLoc());
+    public Block getBlock() {
+        return BuiltInRegistries.BLOCK.getValue(getFullRegistryResLoc());
     }
 
-    public static Item getItem(CrateWoodType type) {
-        return BuiltInRegistries.ITEM.getValue(type.getFullRegistryResLoc());
+    public Item getItem() {
+        return BuiltInRegistries.ITEM.getValue(getFullRegistryResLoc());
+    }
+
+    public ResourceKey<Block> getBlockResourceKey() {
+        return ResourceKey.create(Registries.BLOCK, getFullRegistryResLoc());
+    }
+
+    public ResourceKey<Item> getItemResourceKey() {
+        return ResourceKey.create(Registries.ITEM, getFullRegistryResLoc()
+        );
     }
 
     /**
      * yourmodid : modid + woodname + _crate
      */
     public Identifier getFullRegistryResLoc() {
-        return Identifier;
+        return identifier;
     }
 
     public static BlockEntityType<CrateBlockEntityBase> getBlockEntityType(CrateWoodType type) {
@@ -101,7 +112,7 @@ public class CrateWoodType {
     }
 
     public Identifier getFullBeRegistryResLoc() {
-        return IdentifierBe;
+        return blockEntityIdentifier;
     }
 
     public boolean isFrom(String modId) {

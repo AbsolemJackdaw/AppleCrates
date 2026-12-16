@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "applecrates:crimson_crate"
+        "recipes": "applecrates:crimson_crate"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

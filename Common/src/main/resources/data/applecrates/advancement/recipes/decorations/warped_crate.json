@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "applecrates:warped_crate"
+        "recipes": "applecrates:warped_crate"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

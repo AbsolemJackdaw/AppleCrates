@@ -49,7 +49,6 @@ public class CrateScreenBuyer extends CrateScreen<CrateMenuBuyer> {
         graphics.blit(RenderPipelines.GUI_TEXTURED, BUYER, guiStartX, guiStartY, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
         super.extractContents(graphics, mouseX, mouseY, a);
 
-
         if (menu.outOfStock() && !isUnlimitedShop())
             graphics.blitSprite(RenderPipelines.GUI_TEXTURED, TRADE_ARROW_SPRITE, guiStartX + 40, guiStartY + 24, 10, 9, 0xffff0000);
         else
@@ -57,7 +56,6 @@ public class CrateScreenBuyer extends CrateScreen<CrateMenuBuyer> {
         renderTrade(graphics, 0, guiStartX, guiStartY);
         renderTrade(graphics, 1, guiStartX, guiStartY);
         super.extractCarriedItem(graphics, mouseX, mouseY);
-        super.extractSnapbackItem(graphics);
         this.extractTooltip(graphics, mouseX, mouseY);
     }
 

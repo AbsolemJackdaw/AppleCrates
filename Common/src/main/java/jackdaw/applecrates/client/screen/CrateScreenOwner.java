@@ -157,7 +157,6 @@ public class CrateScreenOwner extends CrateScreen<CrateMenuOwner> {
             this.confirmAddOwnerButton.extractRenderState(graphics, mouseX, mouseY, a);
 
         this.extractCarriedItem(graphics, mouseX, mouseY);
-        this.extractSnapbackItem(graphics);
         this.extractTooltip(graphics, mouseX, mouseY);
     }
 

@@ -1,48 +1,17 @@
 {
   "values": [
-    {
-      "id": "applecrates:oak_crate",
-      "required": false
-    },
-    {
-      "id": "applecrates:spruce_crate",
-      "required": false
-    },
-    {
-      "id": "applecrates:birch_crate",
-      "required": false
-    },
-    {
-      "id": "applecrates:acacia_crate",
-      "required": false
-    },
-    {
-      "id": "applecrates:jungle_crate",
-      "required": false
-    },
-    {
-      "id": "applecrates:dark_oak_crate",
-      "required": false
-    },
-    {
-      "id": "applecrates:crimson_crate",
-      "required": false
-    },
-    {
-      "id": "applecrates:warped_crate",
-      "required": false
-    },
-    {
-      "id": "applecrates:bamboo_crate",
-      "required": false
-    },
-    {
-      "id": "applecrates:cherry_crate",
-      "required": false
-    },
-    {
-      "id": "applecrates:mangrove_crate",
-      "required": false
-    }
+    "applecrates:oak_crate",
+    "applecrates:spruce_crate",
+    "applecrates:birch_crate",
+    "applecrates:acacia_crate",
+    "applecrates:jungle_crate",
+    "applecrates:dark_oak_crate",
+    "applecrates:crimson_crate",
+    "applecrates:warped_crate",
+    "applecrates:bamboo_crate",
+    "applecrates:cherry_crate",
+    "applecrates:mangrove_crate",
+    "applecrates:poplar_crate",
+    "applecrates:pale_oak_crate"
   ]
 }

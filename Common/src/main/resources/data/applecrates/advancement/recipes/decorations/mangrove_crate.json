@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "applecrates:mangrove_crate"
+        "recipes": "applecrates:mangrove_crate"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

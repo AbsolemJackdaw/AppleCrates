@@ -94,6 +94,6 @@ public class GeneralRegistry {
     private static CreativeModeTab createTab() {
         return CreativeModeTab.builder(CreativeModeTab.Row.TOP, 0)
                 .title(Component.translatable("tab.crate"))
-                .icon(() -> new ItemStack(CrateWoodType.getBlock(CrateWoodType.values().filter(crateWoodType -> crateWoodType.name().equals("oak")).findFirst().get()))).build();
+                .icon(() -> new ItemStack(CrateWoodType.values().filter(crateWoodType -> crateWoodType.name().equals("oak")).findFirst().get().getBlock())).build();
     }
 }

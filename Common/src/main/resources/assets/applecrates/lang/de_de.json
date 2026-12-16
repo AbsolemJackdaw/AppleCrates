@@ -19,6 +19,8 @@
   "item.applecrates.jungle_crate": "Jungle Crate",
   "item.applecrates.mangrove_crate": "Mangrove Crate",
   "item.applecrates.oak_crate": "Oak Crate",
+  "item.applecrates.pale_oak_crate": "Pale Oak Crate",
+  "item.applecrates.poplar_crate": "Poplar Crate",
   "item.applecrates.spruce_crate": "Spruce Crate",
   "item.applecrates.warped_crate": "Warped Crate",
   "tab.crate": "Crates"

@@ -49,8 +49,7 @@ public class GeneralRegistry {
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> CRATE_TAB = TABS.register("tab.crate", () ->
             CreativeModeTab.builder(CreativeModeTab.Row.TOP, 0)
                     .title(Component.translatable("tab.crate"))
-                    //.displayItems((itemDisplayParameters, output) -> GeneralRegistry.BLOCKS.getEntries().stream().map(blockRegistryObject -> blockRegistryObject.get()).forEach(output::accept))
-                    .icon(() -> new ItemStack(CrateWoodType.getBlock(CrateWoodType.values().filter(crateWoodType -> crateWoodType.name().equals("oak")).findFirst().get())))
+                    .icon(() -> new ItemStack(CrateWoodType.values().filter(crateWoodType -> crateWoodType.name().equals("oak")).findFirst().get().getBlock()))
                     .build());
     public static final BlockCapability<StacksResourceHandler, @Nullable Direction> CRATE_CAPABILITY_HOPPER =
             BlockCapability.create(
@@ -110,7 +109,7 @@ public class GeneralRegistry {
     private class EventHandler {
         @SubscribeEvent
         public static void addToCreativeTab(BuildCreativeModeTabContentsEvent event) {
-            if (event.getTabKey().equals(GeneralRegistry.CRATE_TAB.getKey())) {
+            if (event.getTabKey().equals(GeneralRegistry.CRATE_TAB.key())) {
                 for (DeferredHolder<Block, CrateBlock> block : GeneralRegistry.TAB_REGISTRY)
                     event.accept(block.get());
             }
