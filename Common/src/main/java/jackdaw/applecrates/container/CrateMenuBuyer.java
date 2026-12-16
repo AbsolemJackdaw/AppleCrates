@@ -33,8 +33,8 @@ public class CrateMenuBuyer extends CrateMenu {
                 return;
             if (adapter.getCrateStock().updateStackInPaymentSlot(adapter.getSavedTradeSlotsItem(0), isUnlimitedShop)) {
                 adapter.getInteractableTradeItem(0).shrink(adapter.getSavedTradeSlotsItem(0).getCount());
-                updateSellItem();
                 super.clicked(slotID, mouseButton, click, player);
+                updateSellItem();
             }
         } else {
             super.clicked(slotID, mouseButton, click, player);
